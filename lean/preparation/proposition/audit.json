@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Changing the endpoint convention at zero in the integral leaves its Lebesgue value unchanged. The argument zero is outside the comparison domains.",
+      "clause": "bessel-integral",
+      "conclusion": "The function used in the two monotonicity assertions is formed from the modified Bessel function of the second kind given by the paper.",
+      "definitions": "The two hyperbolic cosines, the negative sign in the exponential, and the Lebesgue measure on the positive integration axis reproduce Equation Three.",
+      "dependencies": "The definition uses the real hyperbolic cosine and exponential, the real Lebesgue measure and its restriction, and the Mathlib integral.",
+      "hypotheses": "Equation Three applies at every positive argument and every real order. Both comparison intervals restrict evaluations to positive arguments.",
+      "nonvacuity": "Equation Three identifies a finite positive integral at every positive argument, so the squared denominator of the ratio is positive there.",
+      "quantifiers": "The local definition takes a real order and a real argument and integrates in a third real variable.",
+      "scope_and_credit": "The integral is the representation recalled by Baricz, Ponnusamy, and Vuorinen in Section Two, Equation Three, with their citation to Watson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is included. Both orders of absolute value one and the argument zero are excluded. The turning point belongs to both domains.",
+      "clause": "order-and-argument-domains",
+      "conclusion": "All positive arguments occur in the union of the two comparison domains for each order satisfying the bound.",
+      "definitions": "The absolute value is the real absolute value, and the two Lean intervals express the positive argument domain using the positive turning point.",
+      "dependencies": "The scope uses Mathlib real absolute value and order intervals. Equation Three supplies the real order convention and the positive argument domain.",
+      "hypotheses": "The strict absolute value bound is precisely the range in Question Two. The positivity requirement for the turning point ensures that the comparison domains lie inside the positive real axis.",
+      "nonvacuity": "The order range contains zero and nonzero orders of both signs. For any positive turning point its half and its double supply arguments on the two sides.",
+      "quantifiers": "Lean quantifies over every real order before asserting the existence of a turning point for that order. Each interval predicate quantifies over every ordered pair within its domain.",
+      "scope_and_credit": "The order restriction belongs to Question Two in Section Five. The complementary order range belongs to Theorem Two, part A, in the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison intervals use only positive arguments, where both the derivative and division have their usual meanings.",
+      "clause": "derivative-ratio",
+      "conclusion": "The expression whose monotonicity is classified is the signed derivative divided by the squared function value, as displayed in Question Two.",
+      "definitions": "Partial application fixes the order before taking the derivative in the argument. The denominator squares the Bessel function value at that same argument.",
+      "dependencies": "The ratio uses Mathlib differentiation and natural exponent two. The paper's differential identity permits checking the derivative sign of this ratio.",
+      "hypotheses": "On the positive argument domain the Bessel function is smooth by its identification in Section Two, and Equation Three gives a positive denominator.",
+      "nonvacuity": "The strictly positive integral prevents zero denominator on either interval, and the smooth positive argument domain supplies an ordinary derivative.",
+      "quantifiers": "The ratio is a real function of the argument with the order fixed by the surrounding universal quantifier.",
+      "scope_and_credit": "The authors ask about this ratio in Question Two. Question Seven uses a second power of the argument multiplied by the derivative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The turning point is positive and included in both strict comparison predicates. Zero is an excluded argument and the decreasing interval has no upper endpoint.",
+      "clause": "unique-positive-turning-point",
+      "conclusion": "The two strict directions force the turning point to be the unique maximizer on the positive real axis. The target asserts existence and uniqueness of such a point.",
+      "definitions": "The unique point must satisfy positivity and both interval predicates together. Their shared endpoint is the location of the maximum.",
+      "dependencies": "Mathlib supplies existential uniqueness and strict order predicates. The candidate review derivation uses the differential identity and logarithmic derivative bound to check the asserted change of direction.",
+      "hypotheses": "The classification is asserted for every real order of absolute value strictly below one and for comparisons between positive arguments.",
+      "nonvacuity": "Every positive turning point admits arguments strictly below and strictly above it, so the conjunction imposes genuine variation throughout the domain.",
+      "quantifiers": "Existential uniqueness applies to the real turning point inside the universal order quantifier, allowing its value to depend on the fixed order.",
+      "scope_and_credit": "The paper poses an open monotonicity question. The turning point description is the classification explicitly stated as the portal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint zero is excluded. The turning point may be the larger argument in a strict comparison.",
+      "clause": "strict-increase",
+      "conclusion": "The ratio strictly increases across the whole left interval, including comparisons with the value at its right endpoint.",
+      "definitions": "The interval given by Set.Ioc is open at zero and closed at the turning point. StrictMonoOn asserts that the earlier value is smaller.",
+      "dependencies": "The left interval comparison is encoded by the Mathlib strict monotonicity predicate. The recorded positive derivative sign on the open left interval supports the endpoint comparisons by the mean value theorem.",
+      "hypotheses": "Both compared arguments are positive and at most the same positive turning point, with the first argument strictly smaller than the second.",
+      "nonvacuity": "The half of the positive turning point and the turning point itself provide a strictly ordered pair in this domain.",
+      "quantifiers": "For each allowed order and its turning point, the predicate compares every strictly ordered pair of arguments in the left interval.",
+      "scope_and_credit": "This is the initial increasing interval of the proposed Question Two classification for the orders queried in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The turning point is the least allowed argument in this interval. The interval extends without a finite upper endpoint.",
+      "clause": "strict-decrease",
+      "conclusion": "The ratio strictly decreases over the entire right interval, including comparisons starting from the turning point.",
+      "definitions": "The interval given by Set.Ici contains all arguments at least the turning point. StrictAntiOn asserts that the earlier value is larger.",
+      "dependencies": "The right interval comparison is encoded by the Mathlib strict antitonicity predicate. The recorded negative derivative sign above the turning point supports strict comparison by the mean value theorem.",
+      "hypotheses": "Both arguments are at least the same positive turning point, with the first argument strictly smaller than the second.",
+      "nonvacuity": "The positive turning point and its double are distinct arguments in the decreasing interval.",
+      "quantifiers": "For each allowed order and its turning point, the predicate compares every strictly ordered pair of arguments from the turning point onward.",
+      "scope_and_credit": "This is the decreasing interval for the orders in Question Two. The paper's Theorem Two, part A treats all positive arguments for orders of absolute value at least one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "455500af117f9245bd5896ccd219ffd5cd4d7a268b6fd656f714dd21a9523abf",
+  "repository": "lean4human/L4H-20261211-052042-7EA1-ModifiedBesselSecondKindDerivativeRatioMonotonicity",
+  "reviewer_operation": "site-review-A2zHDZWV-F59LqEhnnsycKKbu7CnAwwtGbbhHwtBLTw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper identifies the Bessel function by Equation Three and asks in Question Two how the derivative ratio varies in the positive argument when the absolute value of the real order is less than one. The manuscript carries the full original question and identifies the proposed complete answer as its formal target. The integral, derivative variable, denominator, order condition, positive argument domain, strict directions, and shared endpoint match Lean. The candidate correspondence notes justify the signs on both sides and uniqueness for the full order range using the paper's differential identity, logarithmic derivative bound, and zero argument limit with evenness in the order. The classification addresses the entire positive argument domain of Question Two. The paper proves the complementary order range in Theorem Two, part A, and poses a separate NBU question in Question Eight.",
+  "source_digest": "e912781274e1a1315fc9bbb73c588f78ab5127bafe8facba923b67e2af139553",
+  "target_id": "proposition"
+}
