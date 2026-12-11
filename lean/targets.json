@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052042-7EA1-ModifiedBesselSecondKindDerivativeRatioMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K_\\nu$ be the modified Bessel function of the second kind, given for positive arguments by\n$$\nK_\\nu(u)=\\int_0^\\infty \\exp(-u\\cosh t)\\cosh(\\nu t)\\,dt.\n$$\nFor each real order with $|\\nu|<1$, what is the monotonicity of\n$$\nF_\\nu(u)=\\frac{K_\\nu'(u)}{K_\\nu(u)^2}\n$$\non $(0,\\infty)$? The prime denotes differentiation with respect to $u$.\n\nThe formal target is to prove that for each such order there is a unique $c_\\nu>0$ such that $F_\\nu$ is strictly increasing on $(0,c_\\nu]$ and strictly decreasing on $[c_\\nu,\\infty)$.",
+          "title": "Baricz–Ponnusamy–Vuorinen Question Two on a modified Bessel derivative ratio",
+          "value": "The classification determines the two maximal intervals of strict monotonicity on the positive half-line for every order in the range asked about in the paper."
+        },
+        "zh": {
+          "statement": "设 $K_\\nu$ 为第二类修正贝塞尔函数，在正实数上的积分表示为\n$$\nK_\\nu(u)=\\int_0^\\infty \\exp(-u\\cosh t)\\cosh(\\nu t)\\,dt.\n$$\n对每个满足 $|\\nu|<1$ 的实阶数，求函数\n$$\nF_\\nu(u)=\\frac{K_\\nu'(u)}{K_\\nu(u)^2}\n$$\n在 $(0,\\infty)$ 上的单调性。撇号表示对 $u$ 求导。\n\n形式化目标是证明，对每个上述阶数，存在唯一的 $c_\\nu>0$，使 $F_\\nu$ 在 $(0,c_\\nu]$ 上严格递增，在 $[c_\\nu,\\infty)$ 上严格递减。",
+          "title": "Baricz、Ponnusamy 和 Vuorinen 关于修正贝塞尔函数导数比值的问题二",
+          "value": "这项分类确定原文所问的每个阶数下，该比值在正半轴上的两个极大严格单调区间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Saminathan Ponnusamy",
+          "Matti Vuorinen"
+        ],
+        "locator": "Section Five, Question Two, printed page twelve. The defining integral is in Section Two, Equation Three, printed page two.",
+        "path": "README.md",
+        "prior_credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen posed the monotonicity question and established strict decrease for the complementary order range in part A of Theorem Two.",
+        "revision": "96faeaa0280a102f57441089fb672abf32f4d101",
+        "sha256": "e912781274e1a1315fc9bbb73c588f78ab5127bafe8facba923b67e2af139553"
+      },
+      "state": "preparing",
+      "target_digest": "a35f95b690b4a4a67a0564f312d3beb5d823c67638676181569b91fcc8d08d89"
+    }
+  }
 }
