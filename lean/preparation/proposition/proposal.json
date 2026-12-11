@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K_\\nu$ be the modified Bessel function of the second kind, given for positive arguments by\n$$\nK_\\nu(u)=\\int_0^\\infty \\exp(-u\\cosh t)\\cosh(\\nu t)\\,dt.\n$$",
+      "id": "bessel-integral",
+      "lean_fragment": "let besselK (ν u : ℝ) : ℝ :=\n    MeasureTheory.integral\n      ((MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Ioi 0))\n      (fun t : ℝ => Real.exp (-u * Real.cosh t) * Real.cosh (ν * t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order $\\nu$ is real and satisfies $|\\nu|<1$, including $\\nu=0$. The independent variable ranges over all $u>0$.",
+      "id": "order-and-argument-domains",
+      "lean_fragment": "∀ ν : ℝ, |ν| < 1 →\n    let ratio (u : ℝ) : ℝ := deriv (besselK ν) u / (besselK ν u) ^ (2 : ℕ)\n    ∃! c : ℝ, 0 < c ∧ StrictMonoOn ratio (Set.Ioc 0 c) ∧ StrictAntiOn ratio (Set.Ici c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_\\nu(u)=\\frac{K_\\nu'(u)}{K_\\nu(u)^2}\n$$\non $(0,\\infty)$? The prime denotes differentiation with respect to $u$.",
+      "id": "derivative-ratio",
+      "lean_fragment": "let ratio (u : ℝ) : ℝ := deriv (besselK ν) u / (besselK ν u) ^ (2 : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal target is to prove that for each such order there is a unique $c_\\nu>0$ such that $F_\\nu$ is strictly increasing on $(0,c_\\nu]$ and strictly decreasing on $[c_\\nu,\\infty)$.",
+      "id": "unique-positive-turning-point",
+      "lean_fragment": "∃! c : ℝ, 0 < c ∧ StrictMonoOn ratio (Set.Ioc 0 c) ∧ StrictAntiOn ratio (Set.Ici c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $F_\\nu$ is strictly increasing on $(0,c_\\nu]$ and strictly decreasing",
+      "id": "strict-increase",
+      "lean_fragment": "StrictMonoOn ratio (Set.Ioc 0 c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "strictly increasing on $(0,c_\\nu]$ and strictly decreasing on $[c_\\nu,\\infty)$.",
+      "id": "strict-decrease",
+      "lean_fragment": "StrictAntiOn ratio (Set.Ici c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-96faeaa0280a102f57441089fb672abf32f4d101",
+  "reading": {
+    "en": {
+      "contribution": "For each order in the requested range, the formal target specifies a unique positive turning point. The ratio increases strictly up to that point and decreases strictly thereafter, with both intervals including the turning point.",
+      "credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen posed Question Two in Section Five and established strict decrease for the complementary range of orders in part A of Theorem Two.",
+      "motivation": "The authors ask how the derivative of the modified Bessel function of the second kind, divided by the square of that function, varies with its positive argument when the absolute value of the real order is less than one.",
+      "statement": "Let $K_\\nu$ be the modified Bessel function of the second kind, given for positive arguments by\n$$\nK_\\nu(u)=\\int_0^\\infty \\exp(-u\\cosh t)\\cosh(\\nu t)\\,dt.\n$$\nFor each real order with $|\\nu|<1$, what is the monotonicity of\n$$\nF_\\nu(u)=\\frac{K_\\nu'(u)}{K_\\nu(u)^2}\n$$\non $(0,\\infty)$? The prime denotes differentiation with respect to $u$.\n\nThe formal target is to prove that for each such order there is a unique $c_\\nu>0$ such that $F_\\nu$ is strictly increasing on $(0,c_\\nu]$ and strictly decreasing on $[c_\\nu,\\infty)$.",
+      "title": "Baricz–Ponnusamy–Vuorinen Question Two on a modified Bessel derivative ratio"
+    },
+    "zh": {
+      "contribution": "形式化目标给出所问范围内每个阶数的唯一正转折点。该比值在转折点左侧严格递增，在其右侧严格递减，两个区间均包含转折点。",
+      "credit": "Árpád Baricz、Saminathan Ponnusamy 和 Matti Vuorinen 在第五节提出问题二，并在定理二第一部分证明其余阶数下的严格递减性。",
+      "motivation": "原作者询问，实阶数的绝对值小于一时，第二类修正贝塞尔函数的导数除以该函数的平方所得比值，如何随正实自变量变化。",
+      "statement": "设 $K_\\nu$ 为第二类修正贝塞尔函数，在正实数上的积分表示为\n$$\nK_\\nu(u)=\\int_0^\\infty \\exp(-u\\cosh t)\\cosh(\\nu t)\\,dt.\n$$\n对每个满足 $|\\nu|<1$ 的实阶数，求函数\n$$\nF_\\nu(u)=\\frac{K_\\nu'(u)}{K_\\nu(u)^2}\n$$\n在 $(0,\\infty)$ 上的单调性。撇号表示对 $u$ 求导。\n\n形式化目标是证明，对每个上述阶数，存在唯一的 $c_\\nu>0$，使 $F_\\nu$ 在 $(0,c_\\nu]$ 上严格递增，在 $[c_\\nu,\\infty)$ 上严格递减。",
+      "title": "Baricz、Ponnusamy 和 Vuorinen 关于修正贝塞尔函数导数比值的问题二"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052042-7EA1-ModifiedBesselSecondKindDerivativeRatioMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Zero order is included and the orders of absolute value one are excluded. Zero argument is excluded. The turning point is included in both intervals and is their only common point.",
+    "correspondence": {
+      "conclusion": "The target identifies the two maximal intervals of strict monotonicity for the full positive half line, with strict increase up to a unique positive turning point and strict decrease from that point onward.",
+      "correspondence": "The paper's open question and the displayed quotient appear first in the manuscript. The following paragraph explicitly states the proposed classification and matches the existential uniqueness, strict monotonicity predicates, and interval endpoints in Lean.",
+      "definitions": "Section Two, Equation Three identifies the Bessel function with the integral over positive integration variables. The Lean kernel uses the negative product of the positive argument and the hyperbolic cosine of the integration variable in the exponential, multiplied by the hyperbolic cosine of the order times the integration variable. The derivative is taken in the argument before division by the squared function value.",
+      "hypotheses": "The real order is universally quantified and subject to a strict absolute value bound. The positive argument domains are expressed through the two interval predicates. The turning point is a positive real inside the order quantifier.",
+      "reviewer": "site-review-A2zHDZWV-F59LqEhnnsycKKbu7CnAwwtGbbhHwtBLTw",
+      "scope": "The classification answers the independently numbered Question Two. Theorem Two, part A covers the complementary order range. Question Four concerns parameter conditions for power mean convexity and concavity, and Question Eight concerns the NBU property of the gamma-gamma distribution.",
+      "source_statement": "Question Two on printed page twelve of arXiv version two asks for the monotonicity in the positive argument of the derivative of the modified Bessel function of the second kind divided by its square, for real order of absolute value below one."
+    },
+    "dependencies": "The target imports Mathlib for integration, hyperbolic functions, differentiation, and order predicates. Equation Three identifies the kernel. The analytic correspondence uses the right side of Equation Five, the differential identity on printed page five, and the small argument limit extended by evenness in the order.",
+    "domains": "The order, argument, integration variable, and turning point are real. The integral is with respect to Lebesgue measure restricted to the positive reals. The two monotonicity domains together cover all positive arguments.",
+    "nonvacuity": "Zero order satisfies the order hypothesis. A positive turning point leaves distinct points on both sides of it, so each interval supplies genuine comparisons. Equation Three gives a positive denominator on the stated argument domain.",
+    "preparer": "site-publication-96faeaa0280a102f57441089fb672abf32f4d101",
+    "reviewer": "site-review-A2zHDZWV-F59LqEhnnsycKKbu7CnAwwtGbbhHwtBLTw",
+    "source_sha256": "e912781274e1a1315fc9bbb73c588f78ab5127bafe8facba923b67e2af139553",
+    "target_digest": "a35f95b690b4a4a67a0564f312d3beb5d823c67638676181569b91fcc8d08d89"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Saminathan Ponnusamy",
+      "Matti Vuorinen"
+    ],
+    "locator": "Section Five, Question Two, printed page twelve. The defining integral is in Section Two, Equation Three, printed page two.",
+    "path": "README.md",
+    "prior_credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen posed the monotonicity question and established strict decrease for the complementary order range in part A of Theorem Two.",
+    "revision": "96faeaa0280a102f57441089fb672abf32f4d101",
+    "sha256": "e912781274e1a1315fc9bbb73c588f78ab5127bafe8facba923b67e2af139553"
+  },
+  "source_digest": "e912781274e1a1315fc9bbb73c588f78ab5127bafe8facba923b67e2af139553",
+  "sources": {
+    "README.md": {
+      "sha256": "e912781274e1a1315fc9bbb73c588f78ab5127bafe8facba923b67e2af139553"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let besselK (ν u : ℝ) : ℝ :=\n    MeasureTheory.integral\n      ((MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Ioi 0))\n      (fun t : ℝ => Real.exp (-u * Real.cosh t) * Real.cosh (ν * t))\n  ∀ ν : ℝ, |ν| < 1 →\n    let ratio (u : ℝ) : ℝ := deriv (besselK ν) u / (besselK ν u) ^ (2 : ℕ)\n    ∃! c : ℝ, 0 < c ∧ StrictMonoOn ratio (Set.Ioc 0 c) ∧ StrictAntiOn ratio (Set.Ici c)\n",
+    "state": "preparing",
+    "target_digest": "a35f95b690b4a4a67a0564f312d3beb5d823c67638676181569b91fcc8d08d89"
+  },
+  "target_id": "proposition"
+}

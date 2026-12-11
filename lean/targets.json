@@ -24,6 +24,30 @@
           "value": "这项分类确定原文所问的每个阶数下，该比值在正半轴上的两个极大严格单调区间。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero order is included and the orders of absolute value one are excluded. Zero argument is excluded. The turning point is included in both intervals and is their only common point.",
+        "correspondence": {
+          "conclusion": "The target identifies the two maximal intervals of strict monotonicity for the full positive half line, with strict increase up to a unique positive turning point and strict decrease from that point onward.",
+          "correspondence": "The paper's open question and the displayed quotient appear first in the manuscript. The following paragraph explicitly states the proposed classification and matches the existential uniqueness, strict monotonicity predicates, and interval endpoints in Lean.",
+          "definitions": "Section Two, Equation Three identifies the Bessel function with the integral over positive integration variables. The Lean kernel uses the negative product of the positive argument and the hyperbolic cosine of the integration variable in the exponential, multiplied by the hyperbolic cosine of the order times the integration variable. The derivative is taken in the argument before division by the squared function value.",
+          "hypotheses": "The real order is universally quantified and subject to a strict absolute value bound. The positive argument domains are expressed through the two interval predicates. The turning point is a positive real inside the order quantifier.",
+          "reviewer": "site-review-A2zHDZWV-F59LqEhnnsycKKbu7CnAwwtGbbhHwtBLTw",
+          "scope": "The classification answers the independently numbered Question Two. Theorem Two, part A covers the complementary order range. Question Four concerns parameter conditions for power mean convexity and concavity, and Question Eight concerns the NBU property of the gamma-gamma distribution.",
+          "source_statement": "Question Two on printed page twelve of arXiv version two asks for the monotonicity in the positive argument of the derivative of the modified Bessel function of the second kind divided by its square, for real order of absolute value below one."
+        },
+        "dependencies": "The target imports Mathlib for integration, hyperbolic functions, differentiation, and order predicates. Equation Three identifies the kernel. The analytic correspondence uses the right side of Equation Five, the differential identity on printed page five, and the small argument limit extended by evenness in the order.",
+        "domains": "The order, argument, integration variable, and turning point are real. The integral is with respect to Lebesgue measure restricted to the positive reals. The two monotonicity domains together cover all positive arguments.",
+        "evidence": {
+          "audit_sha256": "045951be984b592828635f269d6dc32e16de2b0ca9ac067d791537b4c1852eec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "455500af117f9245bd5896ccd219ffd5cd4d7a268b6fd656f714dd21a9523abf"
+        },
+        "nonvacuity": "Zero order satisfies the order hypothesis. A positive turning point leaves distinct points on both sides of it, so each interval supplies genuine comparisons. Equation Three gives a positive denominator on the stated argument domain.",
+        "preparer": "site-publication-96faeaa0280a102f57441089fb672abf32f4d101",
+        "reviewer": "site-review-A2zHDZWV-F59LqEhnnsycKKbu7CnAwwtGbbhHwtBLTw",
+        "source_sha256": "e912781274e1a1315fc9bbb73c588f78ab5127bafe8facba923b67e2af139553",
+        "target_digest": "a35f95b690b4a4a67a0564f312d3beb5d823c67638676181569b91fcc8d08d89"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -36,7 +60,7 @@
         "revision": "96faeaa0280a102f57441089fb672abf32f4d101",
         "sha256": "e912781274e1a1315fc9bbb73c588f78ab5127bafe8facba923b67e2af139553"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a35f95b690b4a4a67a0564f312d3beb5d823c67638676181569b91fcc8d08d89"
     }
   }
